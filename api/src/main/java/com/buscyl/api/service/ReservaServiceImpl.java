@@ -81,7 +81,8 @@ public class ReservaServiceImpl implements ReservaService {
                                 .orElseThrow(() -> new NotFoundException("Parada destino no válida"));
 
                 if (paradaOrigen.getOrden() > paradaDestino.getOrden()) {
-                        throw new NoValidException("El orden de paradas seleccionado no se corresponde con el orden del viaje");
+                        throw new NoValidException(
+                                        "El orden de paradas seleccionado no se corresponde con el orden del viaje");
                 }
 
                 if (paradaOrigen.getLocalidad().getId() == paradaDestino.getLocalidad().getId()) {
@@ -137,8 +138,19 @@ public class ReservaServiceImpl implements ReservaService {
                                 .fechaReserva(LocalDate.now())
                                 .token(token)
                                 .build();
+                reservaRepository.save(nuevaReserva);
 
-                return Mapper.toDto(reservaRepository.save(nuevaReserva));
+                String destinatario = nuevaReserva.getPasajero().getEmail();
+                String nombreDestinatario = nuevaReserva.getPasajero().getNombre();
+                String localidadOrigen = nuevaReserva.getParadaOrigen().getLocalidad().getNombre();
+                String localidadDestino = nuevaReserva.getParadaDestino().getLocalidad().getNombre();
+                String asunto = "Confirmación de reserva";
+                String cuerpo = "Estimado " + nombreDestinatario + " le informamos de que su reserva para el viaje "
+                                + localidadOrigen + "-" + localidadDestino + " del "
+                                + nuevaReserva.getViaje().getFechaViaje() + " se ha realizado correctamente.";
+                emailService.enviarEmail(destinatario, asunto, cuerpo);
+
+                return Mapper.toDto(nuevaReserva);
         }
 
         @Override
@@ -183,6 +195,17 @@ public class ReservaServiceImpl implements ReservaService {
                 reserva.setEstado("cancelada");
                 reserva.setFechaCancelacion(LocalDate.now());
                 reservaRepository.save(reserva);
+
+                String destinatario = reserva.getPasajero().getEmail();
+                String nombreDestinatario = reserva.getPasajero().getNombre();
+                String localidadOrigen = reserva.getParadaOrigen().getLocalidad().getNombre();
+                String localidadDestino = reserva.getParadaDestino().getLocalidad().getNombre();
+                String asunto = "Cancelación de viaje";
+                String cuerpo = "Estimado " + nombreDestinatario + " le informamos de que su viaje "
+                                + localidadOrigen + "-" + localidadDestino + " del "
+                                + reserva.getViaje().getFechaViaje() + " ha sido anulado.";
+                emailService.enviarEmail(destinatario, asunto, cuerpo);
+
         }
 
         private String generarToken() {
