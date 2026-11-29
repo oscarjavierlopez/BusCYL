@@ -1,5 +1,6 @@
 package com.buscyl.api.service;
 
+import java.io.ByteArrayOutputStream;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -42,7 +43,13 @@ import com.buscyl.api.repository.ParadaRepository;
 import com.buscyl.api.repository.ReservaRepository;
 import com.buscyl.api.repository.UsuarioRepository;
 import com.buscyl.api.repository.ViajeRepository;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.WriterException;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
 
+import java.io.IOException;
 import jakarta.transaction.Transactional;
 import jakarta.validation.constraints.Email;
 
@@ -770,6 +777,41 @@ public class ViajeServiceImpl implements ViajeService {
                                 .asiento(reserva.getAsiento().getNumero())
                                 .reserva(reserva.getId())
                                 .build();
+        }
+
+        @Override
+        public byte[] obtenerQrViaje(Long id) {
+                JwtPrincipal principal = (JwtPrincipal) SecurityContextHolder
+                                .getContext()
+                                .getAuthentication()
+                                .getPrincipal();
+
+                Long idUsuario = principal.userId();
+                Usuario usuario = usuarioRepository.findById(idUsuario)
+                                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
+
+                List<Reserva> reservas = reservaRepository.obtenerReservasPasajero(idUsuario);
+                Reserva reserva = reservas.stream()
+                                .filter(r -> Objects.equals(r.getViaje().getId(), id))
+                                .findFirst()
+                                .orElseThrow(() -> new NotFoundException("El pasajero no tiene ese viaje reservado"));
+
+                String token = reserva.getToken();
+
+                try {
+                        BitMatrix matriz = new QRCodeWriter().encode(
+                                        token,
+                                        BarcodeFormat.QR_CODE,
+                                        300,
+                                        300);
+
+                        ByteArrayOutputStream salida = new ByteArrayOutputStream();
+                        MatrixToImageWriter.writeToStream(matriz, "PNG", salida);
+
+                        return salida.toByteArray();
+                } catch (WriterException | IOException e) {
+                        throw new IllegalStateException("No se ha podido generar el código QR", e);
+                }
         }
 
 }
