@@ -66,7 +66,7 @@ public class ViajeController {
     }
 
     @GetMapping(value = "/me/{id}/qr", produces = MediaType.IMAGE_PNG_VALUE)
-    public ResponseEntity<byte[]> obtenerQrReserva(@PathVariable Long id) {
+    public ResponseEntity<byte[]> obtenerQrViaje(@PathVariable Long id) {
         byte[] qr = viajeService.obtenerQrViaje(id);
 
         return ResponseEntity.ok()
