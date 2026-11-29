@@ -135,6 +135,7 @@
 }
 
 .espacio-qr {
+  display: block;
   width: 53%;
   aspect-ratio: 1;
   margin: 1.4rem auto;
