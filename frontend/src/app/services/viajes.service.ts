@@ -50,6 +50,10 @@ export class ViajesService {
     return this.httpClient.get<Viaje>(`${this.baseUrl}/me/${id}`);
   }
 
+  obtenerQrViaje(id: number): Observable<Blob> {
+    return this.httpClient.get(`${this.baseUrl}/me/${id}/qr`, { responseType: 'blob' });
+  }
+
   obtenerAsientosViaje(
     id: number,
     idParadaOrigen: number,

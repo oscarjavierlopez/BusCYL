@@ -1,8 +1,9 @@
 <section class="reserva-viaje" aria-labelledby="reserva-viaje-title">
-    @if (paso() < 3) {}
+    @if (paso() < 3) {
     <header class="reserva-viaje__encabezado">
         <h1 id="reserva-viaje-title">Reservar viaje</h1>
     </header>
+}
 
     @switch (paso()) {
     @case (1) {

@@ -19,6 +19,8 @@ public interface ViajeService {
 
     ViajeResponse obtenerViajeUsuario(Long id);
 
+    byte[] obtenerQrViaje(Long id);
+
     List<AsientoResponse> obtenerAsientosViaje(Long idViaje, Long idParadaOrigen, Long idParadaDestino);
 
     List<ViajeResponse> crearViaje(ViajeCreateRequest request);

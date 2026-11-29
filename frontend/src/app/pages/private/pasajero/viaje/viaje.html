@@ -26,7 +26,11 @@
         @if (viaje.empresa) {
           <p class="empresa">{{ viaje.empresa }}</p>
         }
-        <div class="espacio-qr" aria-hidden="true"></div>
+        @if (urlCodigoQr(); as urlQr) {
+          <img class="espacio-qr" [src]="urlQr" alt="Código QR de la reserva" />
+        } @else {
+          <p>No se ha podido cargar el código QR de la reserva.</p>
+        }
 
         <div class="trayecto">
           <div><span>Origen</span><strong>{{ viaje.origen }}</strong><time>{{ formatearHora(viaje.horaSalida) }}</time></div>

@@ -1,4 +1,4 @@
-import { Component, computed, inject, Input, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, Input, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../../../services/auth.service';
 import { ViajesService } from '../../../../services/viajes.service';
@@ -46,6 +46,23 @@ export class Viaje implements OnInit {
     return new Intl.DateTimeFormat('es-ES', { dateStyle: 'full', timeZone: 'UTC' })
       .format(new Date(fecha));
   });
+  codigoQr = signal<Blob | null>(null);
+  urlCodigoQr = signal<string | null>(null);
+
+  constructor() {
+    effect((onCleanup) => {
+      const codigo = this.codigoQr();
+
+      if (!codigo) {
+        this.urlCodigoQr.set(null);
+        return;
+      }
+
+      const url = URL.createObjectURL(codigo);
+      this.urlCodigoQr.set(url);
+      onCleanup(() => URL.revokeObjectURL(url));
+    });
+  }
 
   ngOnInit(): void {
     this.loading.set(true);
@@ -54,11 +71,24 @@ export class Viaje implements OnInit {
       .subscribe({
         next: (viaje) => {
           this.viaje.set(viaje);
-          this.loading.set(false);
+          this.viajeService.obtenerQrViaje(Number(this.id))
+            .subscribe({
+              next: (qr) => {
+                this.codigoQr.set(qr);
+                this.loading.set(false);
+              },
+              error: (error: HttpErrorResponse) => {
+                this.loading.set(false);
+                if (error.status === 404 || error.status === 403) {
+                  this.router.navigate(['/private/viajes/pasajero/buscar']).then(() => {
+                    toast.error('viaje no encontrado');
+                  });
+                }
+              }
+            });
         },
         error: (error: HttpErrorResponse) => {
           this.loading.set(false);
-
           if (error.status === 404 || error.status === 403) {
             this.router.navigate(['/private/viajes/pasajero/buscar']).then(() => {
               toast.error('viaje no encontrado');
