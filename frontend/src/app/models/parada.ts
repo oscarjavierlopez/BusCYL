@@ -6,4 +6,6 @@ export interface Parada {
   direccion: string;
   orden: number;
   idLocalidad?: number;
+  numPersonasSuben?: number;
+  numPersonasBajan?: number;
 }
