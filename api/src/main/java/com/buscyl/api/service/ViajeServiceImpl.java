@@ -2,7 +2,9 @@ package com.buscyl.api.service;
 
 import java.io.ByteArrayOutputStream;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -871,6 +873,41 @@ public class ViajeServiceImpl implements ViajeService {
                 } catch (WriterException | IOException e) {
                         throw new IllegalStateException("No se ha podido generar el código QR", e);
                 }
+        }
+
+        @Override
+        public void iniciarViaje(Long id) {
+                JwtPrincipal principal = (JwtPrincipal) SecurityContextHolder
+                                .getContext()
+                                .getAuthentication()
+                                .getPrincipal();
+
+                Long idUsuario = principal.userId();
+                Usuario usuario = usuarioRepository.findById(idUsuario)
+                                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
+                Viaje viaje = usuario.getViajesConducidos().stream()
+                                .filter(v -> Objects.equals(v.getId(), id))
+                                .findFirst()
+                                .orElseThrow(() -> new NotFoundException(
+                                                "El conductor no tiene ese viaje asociado"));
+                if (!viaje.getEstado().equals("pendiente")) {
+                        throw new NoValidException("No se puede iniciar un viaje que ya ha sido iniciado");
+                }
+
+                LocalDateTime inicioPermitido = LocalDateTime.of(viaje.getFechaViaje(), viaje.getHoraSalida())
+                                .minusMinutes(30);
+                if (LocalDateTime.now(ZoneId.of("Europe/Madrid")).isBefore(inicioPermitido)) {
+                        throw new NoValidException("El viaje solo no puede iniciarse todavía");
+                }
+
+                viaje.setEstado("en curso");
+                viajeRepository.save(viaje);
+        }
+
+        @Override
+        public void finalizarViaje(Long id) {
+                // TODO Auto-generated method stub
+                throw new UnsupportedOperationException("Unimplemented method 'finalizarViaje'");
         }
 
 }
