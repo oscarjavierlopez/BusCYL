@@ -91,12 +91,14 @@
   @if (usuario.rol == "conductor" && viaje.estado === "pendiente") {
   @if (viajeFuturo) {
   <div class="viaje-card__acciones" aria-label="Acciones del viaje">
-    <button type="button" class="viaje-card__accion viaje-card__accion--iniciar" (click)="iniciarViaje(viaje.id!)">Iniciar viaje</button>
+    <button type="button" class="viaje-card__accion viaje-card__accion--iniciar"
+      (click)="iniciarViaje(viaje.id!)">Iniciar viaje</button>
   </div>
   }
   } @else if (usuario.rol == "conductor" && viaje.estado === "en curso") {
   <div class="viaje-card__acciones" aria-label="Acciones del viaje">
-    <button type="button" class="viaje-card__accion viaje-card__accion--finalizar" (click)="finalizarViaje(viaje.id!)">Finalizar viaje</button>
+    <button type="button" class="viaje-card__accion viaje-card__accion--finalizar"
+      (click)="finalizarViaje(viaje.id!)">Finalizar viaje</button>
   </div>
   }
 
