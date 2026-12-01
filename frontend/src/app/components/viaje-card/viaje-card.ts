@@ -16,6 +16,8 @@ export class ViajeCard implements OnInit{
   @Output() viajeDesactivado = new EventEmitter<number>();
   @Output() viajeActivado = new EventEmitter<number>();
   @Output() viajeReservar = new EventEmitter<number>();
+  @Output() viajeIniciado =  new EventEmitter<number>();
+  @Output() viajeFinalizado =  new EventEmitter<number>();
   permitirDesplegar = input(true);
 
   ngOnInit(): void {
@@ -105,5 +107,13 @@ export class ViajeCard implements OnInit{
 
   reservarViaje(id:number): void{
     this.viajeReservar.emit(id);
+  }
+
+  iniciarViaje(id:number):void{
+    this.viajeIniciado.emit(id);
+  }
+  
+  finalizarViaje(id:number):void{
+    this.viajeFinalizado.emit(id);
   }
 }

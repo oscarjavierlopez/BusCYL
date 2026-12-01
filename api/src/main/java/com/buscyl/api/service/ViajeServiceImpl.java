@@ -2,7 +2,9 @@ package com.buscyl.api.service;
 
 import java.io.ByteArrayOutputStream;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -718,6 +720,28 @@ public class ViajeServiceImpl implements ViajeService {
                 Usuario usuario = usuarioRepository.findById(idUsuario)
                                 .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
 
+                if (usuario.getRol().getNombre().equals("conductor")) {
+                        List<Viaje> viajes = viajeRepository.obtenerViajesConductor(idUsuario);
+                        List<ViajeResponse> viajesResponse = new ArrayList<>();
+                        for (Viaje v : viajes) {
+                                ViajeResponse viaje = ViajeResponse.builder()
+                                                .id(v.getId())
+                                                .origen(v.getOrigen().getNombre())
+                                                .destino(v.getDestino().getNombre())
+                                                .autobus(Mapper.toDto(v.getAutobus(), false, null,
+                                                                null, null))
+                                                .fecha(v.getFechaViaje())
+                                                .horaSalida(v.getHoraSalida())
+                                                .horaLLegada(v.getHoraLlegada())
+                                                .paradas(v.getParadas().stream().map(Mapper::toDto).toList())
+                                                .activo(v.getActivo())
+                                                .estado(v.getEstado())
+                                                .build();
+                                viajesResponse.add(viaje);
+                        }
+                        return viajesResponse;
+                }
+
                 List<Reserva> reservas = reservaRepository.obtenerReservasPasajero(idUsuario);
 
                 List<ViajeResponse> viajes = new ArrayList<>();
@@ -751,6 +775,43 @@ public class ViajeServiceImpl implements ViajeService {
                 Long idUsuario = principal.userId();
                 Usuario usuario = usuarioRepository.findById(idUsuario)
                                 .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
+
+                if (usuario.getRol().getNombre().equals("conductor")) {
+                        Viaje viaje = usuario.getViajesConducidos().stream()
+                                        .filter(v -> Objects.equals(v.getId(), id))
+                                        .findFirst()
+                                        .orElseThrow(() -> new NotFoundException(
+                                                        "El conductor no tiene ese viaje asociado"));
+                        List<ParadaResponse> paradas = new ArrayList<>();
+                        for (Parada p : viaje.getParadas()) {
+                                paradas.add(ParadaResponse.builder()
+                                                .id(p.getId())
+                                                .localidad(p.getLocalidad().getNombre())
+                                                .horaLlegada(p.getHoraLlegada())
+                                                .horaSalida(p.getHoraSalida())
+                                                .direccion(p.getDireccion())
+                                                .orden(p.getOrden())
+                                                .numPersonasSuben(reservaRepository.obtenerNumPersonasSuben(id,
+                                                                p.getId()))
+                                                .numPersonasBajan(reservaRepository.obtenerNumPersonasBajan(id,
+                                                                p.getId()))
+                                                .build());
+                        }
+                        return ViajeResponse.builder()
+                                        .id(viaje.getId())
+                                        .origen(viaje.getOrigen().getNombre())
+                                        .destino(viaje.getDestino().getNombre())
+                                        .autobus(Mapper.toDto(viaje.getAutobus(), false, null,
+                                                        null, null))
+                                        .fecha(viaje.getFechaViaje())
+                                        .horaSalida(viaje.getHoraSalida())
+                                        .horaLLegada(viaje.getHoraLlegada())
+                                        .paradas(paradas)
+                                        .activo(viaje.getActivo())
+                                        .estado(viaje.getEstado())
+                                        .build();
+
+                }
 
                 List<Reserva> reservas = reservaRepository.obtenerReservasPasajero(idUsuario);
                 Reserva reserva = reservas.stream()
@@ -812,6 +873,67 @@ public class ViajeServiceImpl implements ViajeService {
                 } catch (WriterException | IOException e) {
                         throw new IllegalStateException("No se ha podido generar el código QR", e);
                 }
+        }
+
+        @Override
+        public void iniciarViaje(Long id) {
+                JwtPrincipal principal = (JwtPrincipal) SecurityContextHolder
+                                .getContext()
+                                .getAuthentication()
+                                .getPrincipal();
+
+                Long idUsuario = principal.userId();
+                Usuario usuario = usuarioRepository.findById(idUsuario)
+                                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
+                Viaje viaje = usuario.getViajesConducidos().stream()
+                                .filter(v -> Objects.equals(v.getId(), id))
+                                .findFirst()
+                                .orElseThrow(() -> new NotFoundException(
+                                                "El conductor no tiene ese viaje asociado"));
+                if (!viaje.getEstado().equals("pendiente")) {
+                        throw new NoValidException("No se puede iniciar un viaje que ya ha sido iniciado");
+                }
+
+                LocalDateTime inicioPermitido = LocalDateTime.of(viaje.getFechaViaje(), viaje.getHoraSalida())
+                                .minusMinutes(30);
+                if (LocalDateTime.now(ZoneId.of("Europe/Madrid")).isBefore(inicioPermitido)) {
+                        throw new NoValidException("El viaje no puede iniciarse todavía");
+                }
+
+                viaje.setEstado("en curso");
+                viajeRepository.save(viaje);
+        }
+
+        @Override
+        public void finalizarViaje(Long id) {
+                JwtPrincipal principal = (JwtPrincipal) SecurityContextHolder
+                                .getContext()
+                                .getAuthentication()
+                                .getPrincipal();
+
+                Long idUsuario = principal.userId();
+                Usuario usuario = usuarioRepository.findById(idUsuario)
+                                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
+                Viaje viaje = usuario.getViajesConducidos().stream()
+                                .filter(v -> Objects.equals(v.getId(), id))
+                                .findFirst()
+                                .orElseThrow(() -> new NotFoundException(
+                                                "El conductor no tiene ese viaje asociado"));
+                if (viaje.getEstado().equals("pendiente")) {
+                        throw new NoValidException("No se puede finalizar un viaje que no ha sido iniciado");
+                }
+
+                if (viaje.getEstado().equals("finalizado")) {
+                        throw new NoValidException("No se puede finalizar un viaje que ya ha finalizado");
+                }
+
+                LocalDateTime finalPermitido = LocalDateTime.of(viaje.getFechaViaje(), viaje.getHoraLlegada());
+                if (LocalDateTime.now(ZoneId.of("Europe/Madrid")).isBefore(finalPermitido)) {
+                        throw new NoValidException("No se puede finalizar un viaje antes de su hora de llegada");
+                }
+
+                viaje.setEstado("finalizado");
+                viajeRepository.save(viaje);
         }
 
 }

@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.mis-viajes-conductor {
+  box-sizing: border-box;
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  color: #292929;
+}
+
+.mis-viajes-conductor__encabezado {
+  padding-bottom: 1.1rem;
+  border-bottom: 0.1rem solid #bd1934;
+}
+
+.mis-viajes-conductor__encabezado h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.mis-viajes-conductor__encabezado p {
+  margin: 0.65rem 0 0;
+  color: #4a4a4a;
+}
+
+.estado-filtro {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+
+.estado-button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0;
+  color: #292929;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-bottom: 0.2rem solid transparent;
+}
+
+.estado-button-selected {
+  font-weight: 700;
+  border-bottom-color: #bd1934;
+}
+
+.estado-button:focus-visible {
+  outline: 0.2rem solid #1a73a8;
+  outline-offset: 0.15rem;
+}
+
+.mis-viajes-conductor__listado {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.mis-viajes-conductor__detalle {
+  justify-self: end;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: -0.5rem;
+  color: #1a4f8a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mis-viajes-conductor__detalle:hover {
+  color: #bd1934;
+  text-decoration: underline;
+}
+
+.mis-viajes-conductor__detalle:focus-visible {
+  outline: 0.2rem solid #1a73a8;
+  outline-offset: 0.15rem;
+}
+
+.mis-viajes-conductor__vacio {
+  margin: 0;
+  padding: 2rem;
+  color: #4a4a4a;
+  text-align: center;
+  background: #ffffff;
+  border-top: 0.25rem solid #bd1934;
+  border-bottom: 0.1rem solid #d8d8d8;
+}
+
+@media (max-width: 40rem) {
+  .mis-viajes-conductor {
+    padding: 1.5rem 1rem;
+  }
+
+  .mis-viajes-conductor__encabezado h1 {
+    font-size: 1.5rem;
+  }
+
+  .estado-filtro {
+    gap: 1.5rem;
+  }
+}

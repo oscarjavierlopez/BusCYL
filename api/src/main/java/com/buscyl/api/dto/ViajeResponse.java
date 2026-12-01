@@ -23,7 +23,8 @@ public record ViajeResponse(
     List<ParadaResponse> paradas,
     Boolean activo,
     Integer asiento,
-    Long reserva
+    Long reserva,
+    String estado
 ) {
 
 }

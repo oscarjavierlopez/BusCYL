@@ -37,4 +37,16 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
                         "AND v.activo = 'true'\r\n" + //
                         "ORDER BY v.fecha_viaje, v.hora_salida", nativeQuery = true)
         List<Reserva> obtenerReservasPasajero(@Param("idPasajero") Long idPasajero);
+
+        @Query(value = "SELECT COUNT(*) FROM buscyl.reservas\r\n" + //
+                        "WHERE id_viaje = :idViaje\r\n" + //
+                        "AND id_parada_origen = :idParadaOrigen", nativeQuery = true)
+        Long obtenerNumPersonasSuben(@Param("idViaje") Long idViaje,
+                        @Param("idParadaOrigen") Long idParadaOrigen);
+
+@Query(value = "SELECT COUNT(*) FROM buscyl.reservas\r\n" + //
+                        "WHERE id_viaje = :idViaje\r\n" + //
+                        "AND id_parada_destino = :idParadaDestino", nativeQuery = true)
+        Long obtenerNumPersonasBajan(@Param("idViaje") Long idViaje,
+                        @Param("idParadaDestino") Long idParadaDestino);
 }

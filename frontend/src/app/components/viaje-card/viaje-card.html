@@ -1,6 +1,7 @@
 <article class="viaje-card" [class.viaje-card--desplegado]="permitirDesplegar() && desplegado()"
   [class.viaje-card--no-disponible]="viajeNoDisponible">
   <div class="viaje-card__resumen" [class.viaje-card__resumen--estatico]="!permitirDesplegar()"
+    [class.viaje-card__resumen--con-estado]="usuario.rol == 'conductor'"
     [attr.role]="permitirDesplegar() ? 'button' : null" [attr.tabindex]="permitirDesplegar() ? 0 : null"
     [attr.aria-expanded]="permitirDesplegar() ? desplegado() : null" (click)="alternarParadas()"
     (keydown.enter)="alternarParadas()" (keydown.space)="$event.preventDefault(); alternarParadas()">
@@ -28,7 +29,7 @@
       </span>
     </span>
 
-    @if (!permitirDesplegar()) {
+    @if (!permitirDesplegar() || usuario.rol == "conductor") {
     <span class="viaje-card__fecha">
       <i class="bi bi-calendar-event" aria-hidden="true"></i>
       <span><strong>Fecha:</strong> {{ formatearFecha(viaje.fecha) }}</span>
@@ -42,8 +43,17 @@
     </span>
     }
 
+    @if (usuario.rol == "conductor") {
+    <span class="viaje-card__estado" [class.viaje-card__estado--pendiente]="viaje.estado === 'pendiente'"
+      [class.viaje-card__estado--curso]="viaje.estado === 'en curso'"
+      [class.viaje-card__estado--finalizado]="viaje.estado === 'finalizado'">
+      {{ viaje.estado ?? '-' }}
+    </span>
+    }
+
     @if (permitirDesplegar()) {
-    <span class="viaje-card__toggle" [attr.aria-label]="desplegado() ? 'Ocultar paradas' : 'Ver paradas'">
+    <span class="viaje-card__toggle" [class.viaje-card__toggle--con-estado]="usuario.rol == 'conductor'"
+      [attr.aria-label]="desplegado() ? 'Ocultar paradas' : 'Ver paradas'">
       <i class="bi" [class.bi-chevron-up]="desplegado()" [class.bi-chevron-down]="!desplegado()" aria-hidden="true"></i>
     </span>
     }
@@ -51,7 +61,8 @@
 
   @if (usuario.rol == "coordinador empresa") {
   <div class="viaje-card__acciones" aria-label="Acciones del viaje">
-    <a [routerLink]="['/private/viajes/coordinador/editar', viaje.id]" class="viaje-card__accion" aria-label="Editar viaje" title="Editar viaje">
+    <a [routerLink]="['/private/viajes/coordinador/editar', viaje.id]" class="viaje-card__accion"
+      aria-label="Editar viaje" title="Editar viaje">
       <i class="bi bi-pencil-square" aria-hidden="true"></i>
     </a>
 
@@ -74,6 +85,20 @@
     <button type="button" class="viaje-card__accion viaje-card__accion--reservar" (click)="reservarViaje(viaje.id!)">
       Reservar viaje
     </button>
+  </div>
+  }
+
+  @if (usuario.rol == "conductor" && viaje.estado === "pendiente") {
+  @if (viajeFuturo) {
+  <div class="viaje-card__acciones" aria-label="Acciones del viaje">
+    <button type="button" class="viaje-card__accion viaje-card__accion--iniciar"
+      (click)="iniciarViaje(viaje.id!)">Iniciar viaje</button>
+  </div>
+  }
+  } @else if (usuario.rol == "conductor" && viaje.estado === "en curso") {
+  <div class="viaje-card__acciones" aria-label="Acciones del viaje">
+    <button type="button" class="viaje-card__accion viaje-card__accion--finalizar"
+      (click)="finalizarViaje(viaje.id!)">Finalizar viaje</button>
   </div>
   }
 

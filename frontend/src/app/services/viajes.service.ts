@@ -81,4 +81,12 @@ export class ViajesService {
   activarViaje(id: number): Observable<void> {
     return this.httpClient.patch<void>(`${this.baseUrl}/${id}/activar`, null);
   }
+
+  iniciarViaje(id: number): Observable<void> {
+    return this.httpClient.patch<void>(`${this.baseUrl}/${id}/iniciar`, null);
+  }
+
+  finalizarViaje(id: number): Observable<void> {
+    return this.httpClient.patch<void>(`${this.baseUrl}/${id}/finalizar`, null);
+  }
 }

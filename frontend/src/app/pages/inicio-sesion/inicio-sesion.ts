@@ -62,6 +62,9 @@ export class InicioSesion implements OnInit {
               case "pasajero":
                 paginaInicio = "/private/viajes/pasajero/buscar"
                 break;
+              case "conductor":
+                paginaInicio = "/private/misViajes/conductor"
+                break;
               default:
                 paginaInicio = "/private"
                 break;

@@ -1,0 +1,90 @@
+@if (loading()) {
+<app-cargador-viajes [cargando]="true" />
+} @else if (viaje(); as viaje) {
+<section class="detalle-viaje-conductor" aria-labelledby="detalle-viaje-title">
+  <header class="detalle-viaje-conductor__encabezado">
+    <div>
+      <h1 id="detalle-viaje-title">Detalle del viaje</h1>
+      <p>Información operativa del servicio asignado.</p>
+    </div>
+    <div class="detalle-viaje-conductor__acciones">
+      <span class="detalle-viaje-conductor__estado" [class.detalle-viaje-conductor__estado--pendiente]="viaje.estado === 'pendiente'"
+        [class.detalle-viaje-conductor__estado--curso]="viaje.estado === 'en curso'"
+        [class.detalle-viaje-conductor__estado--finalizado]="viaje.estado === 'finalizado'">
+        {{ viaje.estado ?? '-' }}
+      </span>
+      <button type="button" class="detalle-viaje-conductor__volver" aria-label="Volver a mis viajes" title="Volver"
+        (click)="goBack()">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="detalle-viaje-conductor__resumen" aria-label="Resumen del viaje">
+    <div class="detalle-viaje-conductor__trayecto">
+      <div>
+        <span>Origen</span>
+        <strong>{{ viaje.origen }}</strong>
+        <time>Salida {{ formatearHora(viaje.horaSalida) }}</time>
+      </div>
+      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      <div>
+        <span>Destino</span>
+        <strong>{{ viaje.destino }}</strong>
+        <time>Llegada {{ formatearHora(viaje.horaLLegada ?? viaje.horaLlegada) }}</time>
+      </div>
+    </div>
+
+    <dl class="detalle-viaje-conductor__datos">
+      <div>
+        <dt><i class="bi bi-calendar-event" aria-hidden="true"></i> Fecha</dt>
+        <dd>{{ formatearFecha(viaje.fecha) }}</dd>
+      </div>
+      <div>
+        <dt><i class="bi bi-bus-front" aria-hidden="true"></i> Autobús</dt>
+        <dd>{{ viaje.autobus?.matricula ?? '-' }}</dd>
+      </div>
+      <div>
+        <dt><i class="bi bi-clock" aria-hidden="true"></i> Horario</dt>
+        <dd>{{ formatearHora(viaje.horaSalida) }} - {{ formatearHora(viaje.horaLLegada ?? viaje.horaLlegada) }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="detalle-viaje-conductor__paradas" aria-labelledby="paradas-title">
+    <h2 id="paradas-title"><i class="bi bi-signpost-split-fill" aria-hidden="true"></i> Paradas del trayecto</h2>
+
+    @if (paradasOrdenadas.length) {
+    <ol>
+      @for (parada of paradasOrdenadas; track parada.id ?? parada.orden; let primera = $first; let ultima = $last) {
+      <li [class.detalle-viaje-conductor__parada--origen]="primera"
+        [class.detalle-viaje-conductor__parada--destino]="ultima">
+        <span class="detalle-viaje-conductor__punto" aria-hidden="true"></span>
+        <article>
+          <header>
+            <div>
+              <h3>{{ parada.localidad }}</h3>
+              <p><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ parada.direccion }}</p>
+            </div>
+            <span class="detalle-viaje-conductor__orden">Parada {{ parada.orden }}</span>
+          </header>
+          <dl class="detalle-viaje-conductor__horarios">
+            <div><dt>Llegada</dt><dd>{{ formatearHora(parada.horaLlegada) }}</dd></div>
+            <div><dt>Salida</dt><dd>{{ formatearHora(parada.horaSalida) }}</dd></div>
+          </dl>
+          <div class="detalle-viaje-conductor__pasajeros" aria-label="Pasajeros de la parada">
+            <span><i class="bi bi-person-fill-up" aria-hidden="true"></i> Suben: <strong>{{ parada.numPersonasSuben ?? 0 }}</strong></span>
+            <span><i class="bi bi-person-fill-down" aria-hidden="true"></i> Bajan: <strong>{{ parada.numPersonasBajan ?? 0 }}</strong></span>
+          </div>
+        </article>
+      </li>
+      }
+    </ol>
+    } @else {
+    <p class="detalle-viaje-conductor__sin-paradas">No hay paradas disponibles para este viaje.</p>
+    }
+  </section>
+</section>
+}
+
+<ngx-sonner-toaster position="bottom-right" />

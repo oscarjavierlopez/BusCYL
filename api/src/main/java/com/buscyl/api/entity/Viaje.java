@@ -13,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -56,6 +57,15 @@ public class Viaje {
 
     @Column(name = "hora_llegada", nullable = false)
     private LocalTime horaLlegada;
+
+    @Builder.Default
+    @Pattern(regexp = "pendiente|en curso|finalizado")
+    @Column(name = "estado", nullable = false, length = 10)
+    private String estado = "pendiente";
+
+    @Builder.Default
+    @Column(name = "validado", nullable = false)
+    private Boolean validado = false;
 
     @Builder.Default
     @Column(name = "activo", nullable = false)

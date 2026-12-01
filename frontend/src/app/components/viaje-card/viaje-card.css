@@ -23,7 +23,7 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: 1.35rem 4.25rem 0;
+  padding: 1.35rem 4.25rem 1rem;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -41,6 +41,10 @@
   cursor: default;
   background: #ffffff;
   opacity: 1;
+}
+
+.viaje-card__resumen--con-estado {
+  padding-top: 3.65rem;
 }
 
 .viaje-card__resumen:focus-visible {
@@ -144,6 +148,39 @@
   transform: translateY(-50%);
 }
 
+.viaje-card__toggle--con-estado {
+  top: auto;
+  bottom: 0.8rem;
+  transform: none;
+}
+
+.viaje-card__estado {
+  position: absolute;
+  top: 0.8rem;
+  left: 4.25rem;
+  padding: 0.25rem 0.55rem;
+  color: #1a4f8a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: capitalize;
+  background: #e7f2fb;
+  border: 0.1rem solid #1a73a8;
+  border-radius: 0.25rem;
+}
+
+.viaje-card__estado--curso {
+  color: #7a5200;
+  background: #fff5d6;
+  border-color: #c28a00;
+}
+
+.viaje-card__estado--finalizado {
+  color: #2f6b45;
+  background: #e4f3e9;
+  border-color: #2f6b45;
+}
+
 .viaje-card__acciones {
   display: flex;
   justify-content: flex-end;
@@ -200,6 +237,36 @@
 }
 
 .viaje-card__accion--reservar:hover {
+  background: #941126;
+  border-color: #941126;
+}
+
+.viaje-card__accion--iniciar,
+.viaje-card__accion--finalizar {
+  width: auto;
+  height: auto;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.viaje-card__accion--iniciar {
+  color: #ffffff;
+  background: #217a43;
+  border-color: #217a43;
+}
+
+.viaje-card__accion--iniciar:hover {
+  background: #185d32;
+  border-color: #185d32;
+}
+
+.viaje-card__accion--finalizar {
+  color: #ffffff;
+  background: #bd1934;
+  border-color: #bd1934;
+}
+
+.viaje-card__accion--finalizar:hover {
   background: #941126;
   border-color: #941126;
 }
@@ -302,7 +369,11 @@
 
 @media (max-width: 40rem) {
   .viaje-card__resumen {
-    padding: 1.15rem 3.6rem 0 1rem;
+    padding: 1.15rem 3.6rem 1rem 1rem;
+  }
+
+  .viaje-card__resumen--con-estado {
+    padding-top: 3.45rem;
   }
 
   .viaje-card__trayecto {
@@ -323,6 +394,15 @@
   .viaje-card__empresa {
     margin: 1.1rem -3.6rem 0 -1rem;
     padding: 0.75rem 3.6rem 0.75rem 1rem;
+  }
+
+  .viaje-card__estado {
+    top: 0.9rem;
+    left: 1rem;
+  }
+
+  .viaje-card__toggle--con-estado {
+    right: 1rem;
   }
 
   .viaje-card__detalle {

@@ -30,4 +30,8 @@ public interface ViajeService {
     void desactivarViaje(Long id);
 
     void activarViaje(Long id);
+
+    void iniciarViaje(Long id);
+
+    void finalizarViaje(Long id);
 }
