@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ViajesService } from '../../../../services/viajes.service';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Viaje } from '../../../../models/viaje';
 import { toast, NgxSonnerToaster } from 'ngx-sonner';
 import { ViajeCard } from '../../../../components/viaje-card/viaje-card';
@@ -19,6 +19,7 @@ type Selector = "hoy" | "futuros";
 export class MisViajes implements OnInit {
   private viajesService = inject(ViajesService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   loading = signal<boolean>(false);
   viajes!: Viaje[];
@@ -33,7 +34,11 @@ export class MisViajes implements OnInit {
       .subscribe({
         next: (response) => {
           this.viajes = response;
-          this.viajesVisibles.set(this.viajes.filter(v => v.fecha == this.fechaActual));
+          if (this.selector() == "hoy") {
+            this.viajesVisibles.set(this.viajes.filter(v => v.fecha == this.fechaActual));
+          } else {
+            this.viajesVisibles.set(this.viajes.filter(v => v.fecha != this.fechaActual));
+          }
           this.loading.set(false);
         },
         error: (err) => {
@@ -44,6 +49,7 @@ export class MisViajes implements OnInit {
   }
 
   ngOnInit(): void {
+    this.leerQueryParams();
     this.obtenerViajesConductor();
   }
 
@@ -51,10 +57,12 @@ export class MisViajes implements OnInit {
     if (this.selector() == "hoy") {
       this.selector.set("futuros");
       this.viajesVisibles.set(this.viajes.filter(v => v.fecha != this.fechaActual));
+      this.modificarQueryParams();
       return;
     }
 
     this.selector.set("hoy");
+    this.modificarQueryParams();
     this.viajesVisibles.set(this.viajes.filter(v => v.fecha == this.fechaActual));
   }
 
@@ -83,5 +91,26 @@ export class MisViajes implements OnInit {
   private actualizarEstadoViaje(id: number, estado: NonNullable<Viaje['estado']>): void {
     this.viajes = this.viajes.map((viaje) => viaje.id === id ? { ...viaje, estado } : viaje);
     this.viajesVisibles.update((viajes) => viajes.map((viaje) => viaje.id === id ? { ...viaje, estado } : viaje));
+  }
+
+  private modificarQueryParams(): void {
+    let queryParams: { selector?: Selector } = {}
+    if (this.selector() != "hoy") {
+      queryParams = {
+        selector: this.selector()
+      }
+    }
+    this.router.navigate([], {
+      queryParams: queryParams,
+      relativeTo: this.route
+    });
+  }
+
+  private leerQueryParams(): void {
+    this.route.queryParams.subscribe(params => {
+      if (params["selector"]) {
+        this.selector.set(params["selector"]);
+      }
+    });
   }
 }

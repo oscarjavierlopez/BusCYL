@@ -19,6 +19,10 @@
         @for (viaje of viajesVisibles(); track viaje.id) {
         <app-viaje-card [viaje]="viaje" (viajeIniciado)="iniciarViaje($event)"
             (viajeFinalizado)="finalizarViaje($event)"></app-viaje-card>
+        <a class="mis-viajes-conductor__detalle" [routerLink]="['/private/misViajes/conductor/viaje', viaje.id]">
+            Ver detalles del viaje
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
         } @empty {
         <p class="mis-viajes-conductor__vacio">No hay viajes para el periodo seleccionado.</p>
         }

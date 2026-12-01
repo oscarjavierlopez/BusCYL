@@ -61,6 +61,27 @@
   margin-top: 1.5rem;
 }
 
+.mis-viajes-conductor__detalle {
+  justify-self: end;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: -0.5rem;
+  color: #1a4f8a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mis-viajes-conductor__detalle:hover {
+  color: #bd1934;
+  text-decoration: underline;
+}
+
+.mis-viajes-conductor__detalle:focus-visible {
+  outline: 0.2rem solid #1a73a8;
+  outline-offset: 0.15rem;
+}
+
 .mis-viajes-conductor__vacio {
   margin: 0;
   padding: 2rem;
