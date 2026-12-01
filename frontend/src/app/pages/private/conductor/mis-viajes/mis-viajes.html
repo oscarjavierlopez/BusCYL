@@ -1,0 +1,28 @@
+<section class="mis-viajes-conductor" aria-labelledby="mis-viajes-conductor-title">
+    <header class="mis-viajes-conductor__encabezado">
+        <h1 id="mis-viajes-conductor-title">Mis viajes</h1>
+        <p>Consulte los servicios que tiene asignados.</p>
+    </header>
+
+    <div class="estado-filtro" aria-label="Periodo de viajes">
+        <button type="button" class="estado-button" [class.estado-button-selected]="selector() === 'hoy'"
+            [attr.aria-pressed]="selector() === 'hoy'" (click)="cambiarSelector()">
+            Hoy
+        </button>
+        <button type="button" class="estado-button" [class.estado-button-selected]="selector() === 'futuros'"
+            [attr.aria-pressed]="selector() === 'futuros'" (click)="cambiarSelector()">
+            Futuros
+        </button>
+    </div>
+
+    <section class="mis-viajes-conductor__listado" aria-live="polite" aria-label="Viajes asignados">
+        @for (viaje of viajesVisibles(); track viaje.id) {
+        <app-viaje-card [viaje]="viaje" (viajeIniciado)="iniciarViaje($event)"
+            (viajeFinalizado)="finalizarViaje($event)"></app-viaje-card>
+        } @empty {
+        <p class="mis-viajes-conductor__vacio">No hay viajes para el periodo seleccionado.</p>
+        }
+    </section>
+    <ngx-sonner-toaster position="bottom-right" />
+    <app-cargador-viajes [cargando]="loading()" />
+</section>
