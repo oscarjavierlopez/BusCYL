@@ -21,15 +21,24 @@
         }
       </div>
 
-      <div class="nav-actions">
-        <button class="logout-button" type="button" (click)="logout()">
-          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-          <span>Cerrar sesión</span>
-        </button>
-
-        <button class="user-button" type="button" aria-label="Información de usuario" title="Información de usuario">
+      <div class="nav-actions" #menuUsuario>
+        <button #botonUsuario class="user-button" type="button" aria-label="Información de usuario" title="Información de usuario" [attr.aria-expanded]="menuAbierto()" aria-controls="panel-usuario" (click)="menuAbierto.set(!menuAbierto())">
           {{ inicialesUsuario() }}
         </button>
+        @if (menuAbierto()) {
+          <div class="user-panel" id="panel-usuario">
+            <div class="user-panel__identity">
+              <span class="user-avatar" aria-hidden="true">{{ inicialesUsuario() }}</span>
+              <div class="user-panel__details">
+                <strong>{{ usuario()?.nombre }} {{ usuario()?.apellidos }}</strong>
+                <span>{{ usuario()?.email }}</span>
+              </div>
+            </div>
+            <button class="logout-button" type="button" aria-label="Cerrar sesión" title="Cerrar sesión" (click)="logout()">
+              <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        }
       </div>
     </div>
   </nav>
