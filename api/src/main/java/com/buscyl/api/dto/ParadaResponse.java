@@ -14,7 +14,9 @@ public record ParadaResponse(
     LocalTime horaLlegada,
     LocalTime horaSalida,
     String direccion,
-    int orden
+    int orden,
+    Long numPersonasSuben,
+    Long numPersonasBajan
 ) {
 
 }

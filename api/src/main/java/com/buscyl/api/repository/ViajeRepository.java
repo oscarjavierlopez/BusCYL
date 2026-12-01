@@ -83,4 +83,12 @@ public interface ViajeRepository extends JpaRepository<Viaje, Long> {
         long obtenerTotalViajesPasajero(@Param("idOrigen") Long idOrigen,
                         @Param("idDestino") Long idDestino,
                         @Param("fecha") LocalDate fecha);
+
+        @Query(value = "SELECT * FROM buscyl.viajes\r\n" + //
+                        "WHERE id_conductor = :idConductor AND\r\n" + //
+                        "activo = true AND\r\n" + //
+                        "fecha_viaje >= CURRENT_DATE \r\n" + //
+                        "AND fecha_viaje < CURRENT_DATE + INTERVAL '7 days'\r\n" + //
+                        "ORDER BY fecha_viaje, hora_salida ", nativeQuery = true)
+        List<Viaje> obtenerViajesConductor(@Param("idConductor") Long idConductor);
 }
