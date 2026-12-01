@@ -106,4 +106,17 @@ public class ViajeController {
         viajeService.activarViaje(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PatchMapping("{id}/iniciar")
+    public ResponseEntity<Void> iniciarViaje(@PathVariable Long id){
+        viajeService.iniciarViaje(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("{id}/finalizar")
+    public ResponseEntity<Void> finalizarViaje(@PathVariable Long id){
+        viajeService.finalizarViaje(id);
+        return ResponseEntity.noContent().build();
+    }
+
 }
