@@ -897,7 +897,7 @@ public class ViajeServiceImpl implements ViajeService {
                 LocalDateTime inicioPermitido = LocalDateTime.of(viaje.getFechaViaje(), viaje.getHoraSalida())
                                 .minusMinutes(30);
                 if (LocalDateTime.now(ZoneId.of("Europe/Madrid")).isBefore(inicioPermitido)) {
-                        throw new NoValidException("El viaje solo no puede iniciarse todavía");
+                        throw new NoValidException("El viaje no puede iniciarse todavía");
                 }
 
                 viaje.setEstado("en curso");
@@ -920,11 +920,11 @@ public class ViajeServiceImpl implements ViajeService {
                                 .orElseThrow(() -> new NotFoundException(
                                                 "El conductor no tiene ese viaje asociado"));
                 if (viaje.getEstado().equals("pendiente")) {
-                        throw new NoValidException("No se puede iniciar un viaje que no ha sido iniciado");
+                        throw new NoValidException("No se puede finalizar un viaje que no ha sido iniciado");
                 }
 
                 if (viaje.getEstado().equals("finalizado")) {
-                        throw new NoValidException("No se puede finalizar un viaje que ya ha sido iniciado");
+                        throw new NoValidException("No se puede finalizar un viaje que ya ha finalizado");
                 }
 
                 LocalDateTime finalPermitido = LocalDateTime.of(viaje.getFechaViaje(), viaje.getHoraLlegada());
