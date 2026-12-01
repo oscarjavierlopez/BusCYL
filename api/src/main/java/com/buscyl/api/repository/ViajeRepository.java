@@ -1,6 +1,7 @@
 package com.buscyl.api.repository;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,7 +12,7 @@ import com.buscyl.api.entity.Viaje;
 
 public interface ViajeRepository extends JpaRepository<Viaje, Long> {
 
-        @Query(value = "SELECT v.id, v.id_origen, v.id_destino, v.id_autobus, v.id_conductor, v.fecha_viaje, v.hora_salida, v.hora_llegada, v.activo \r\n"
+        @Query(value = "SELECT v.id, v.id_origen, v.id_destino, v.id_autobus, v.id_conductor, v.fecha_viaje, v.hora_salida, v.hora_llegada, v.activo, v.estado, v.validado \r\n"
                         + //
                         "FROM buscyl.viajes v\r\n" + //
                         "JOIN buscyl.autobuses a \r\n" + //

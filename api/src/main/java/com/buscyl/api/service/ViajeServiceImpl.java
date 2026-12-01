@@ -718,6 +718,28 @@ public class ViajeServiceImpl implements ViajeService {
                 Usuario usuario = usuarioRepository.findById(idUsuario)
                                 .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
 
+                if (usuario.getRol().getNombre().equals("conductor")) {
+                        List<Viaje> viajes = viajeRepository.obtenerViajesConductor(idUsuario);
+                        List<ViajeResponse> viajesResponse = new ArrayList<>();
+                        for (Viaje v : viajes) {
+                                ViajeResponse viaje = ViajeResponse.builder()
+                                                .id(v.getId())
+                                                .origen(v.getOrigen().getNombre())
+                                                .destino(v.getDestino().getNombre())
+                                                .autobus(Mapper.toDto(v.getAutobus(), false, null,
+                                                                null, null))
+                                                .fecha(v.getFechaViaje())
+                                                .horaSalida(v.getHoraSalida())
+                                                .horaLLegada(v.getHoraLlegada())
+                                                .paradas(v.getParadas().stream().map(Mapper::toDto).toList())
+                                                .activo(v.getActivo())
+                                                .estado(v.getEstado())
+                                                .build();
+                                viajesResponse.add(viaje);
+                        }
+                        return viajesResponse;
+                }
+
                 List<Reserva> reservas = reservaRepository.obtenerReservasPasajero(idUsuario);
 
                 List<ViajeResponse> viajes = new ArrayList<>();
@@ -751,6 +773,43 @@ public class ViajeServiceImpl implements ViajeService {
                 Long idUsuario = principal.userId();
                 Usuario usuario = usuarioRepository.findById(idUsuario)
                                 .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
+
+                if (usuario.getRol().getNombre().equals("conductor")) {
+                        Viaje viaje = usuario.getViajesConducidos().stream()
+                                        .filter(v -> Objects.equals(v.getId(), id))
+                                        .findFirst()
+                                        .orElseThrow(() -> new NotFoundException(
+                                                        "El conductor no tiene ese viaje asociado"));
+                        List<ParadaResponse> paradas = new ArrayList<>();
+                        for (Parada p : viaje.getParadas()) {
+                                paradas.add(ParadaResponse.builder()
+                                                .id(p.getId())
+                                                .localidad(p.getLocalidad().getNombre())
+                                                .horaLlegada(p.getHoraLlegada())
+                                                .horaSalida(p.getHoraSalida())
+                                                .direccion(p.getDireccion())
+                                                .orden(p.getOrden())
+                                                .numPersonasSuben(reservaRepository.obtenerNumPersonasSuben(id,
+                                                                p.getId()))
+                                                .numPersonasBajan(reservaRepository.obtenerNumPersonasBajan(id,
+                                                                p.getId()))
+                                                .build());
+                        }
+                        return ViajeResponse.builder()
+                                        .id(viaje.getId())
+                                        .origen(viaje.getOrigen().getNombre())
+                                        .destino(viaje.getDestino().getNombre())
+                                        .autobus(Mapper.toDto(viaje.getAutobus(), false, null,
+                                                        null, null))
+                                        .fecha(viaje.getFechaViaje())
+                                        .horaSalida(viaje.getHoraSalida())
+                                        .horaLLegada(viaje.getHoraLlegada())
+                                        .paradas(paradas)
+                                        .activo(viaje.getActivo())
+                                        .estado(viaje.getEstado())
+                                        .build();
+
+                }
 
                 List<Reserva> reservas = reservaRepository.obtenerReservasPasajero(idUsuario);
                 Reserva reserva = reservas.stream()

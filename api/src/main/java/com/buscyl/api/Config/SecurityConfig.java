@@ -60,6 +60,8 @@ public class SecurityConfig {
                                                 .hasRole("PASAJERO")
                                                 .requestMatchers(HttpMethod.GET, "/viajes/me/*/qr")
                                                 .hasRole("PASAJERO")
+                                                .requestMatchers(HttpMethod.GET, "/viajes/me", "/viajes/me/*")
+                                                .hasAnyRole("PASAJERO", "CONDUCTOR")
                                                 .requestMatchers(HttpMethod.GET, "/viajes", "/viajes/**")
                                                 .hasAnyRole("COORDINADOR_EMPRESA", "PASAJERO")
                                                 .requestMatchers("/viajes", "/viajes/**").hasRole("COORDINADOR_EMPRESA")
