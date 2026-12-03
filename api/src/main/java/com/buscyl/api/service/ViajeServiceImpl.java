@@ -904,6 +904,12 @@ public class ViajeServiceImpl implements ViajeService {
                                 .findFirst()
                                 .orElseThrow(() -> new NotFoundException(
                                                 "El conductor no tiene ese viaje asociado"));
+
+                if (!viaje.getActivo()) {
+                        throw new NoValidException("No se puede iniciar un viaje deshabilitado");
+
+                }
+
                 if (!viaje.getEstado().equals("pendiente")) {
                         throw new NoValidException("No se puede iniciar un viaje que ya ha sido iniciado");
                 }
@@ -933,6 +939,12 @@ public class ViajeServiceImpl implements ViajeService {
                                 .findFirst()
                                 .orElseThrow(() -> new NotFoundException(
                                                 "El conductor no tiene ese viaje asociado"));
+
+                if (!viaje.getActivo()) {
+                        throw new NoValidException("No se puede finalizar un viaje deshabilitado");
+
+                }
+
                 if (viaje.getEstado().equals("pendiente")) {
                         throw new NoValidException("No se puede finalizar un viaje que no ha sido iniciado");
                 }
