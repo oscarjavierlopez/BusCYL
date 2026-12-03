@@ -92,4 +92,10 @@ public interface ViajeRepository extends JpaRepository<Viaje, Long> {
                         "AND fecha_viaje < CURRENT_DATE + INTERVAL '7 days'\r\n" + //
                         "ORDER BY fecha_viaje, hora_salida ", nativeQuery = true)
         List<Viaje> obtenerViajesConductor(@Param("idConductor") Long idConductor);
+
+        @Query(value = "SELECT *\r\n" + //
+                        "FROM buscyl.viajes\r\n" + //
+                        "WHERE estado = 'finalizado' AND validado = false\r\n" + //
+                        "ORDER BY id ASC", nativeQuery = true)
+        List<Viaje> obtenerViajesFinalizadosNoValidados();
 }

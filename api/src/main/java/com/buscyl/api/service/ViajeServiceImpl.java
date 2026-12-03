@@ -28,6 +28,7 @@ import com.buscyl.api.dto.ViajeUpdateRequest;
 import com.buscyl.api.dto.ViajesResponse;
 import com.buscyl.api.entity.Asiento;
 import com.buscyl.api.entity.Autobus;
+import com.buscyl.api.entity.Aviso;
 import com.buscyl.api.entity.Localidad;
 import com.buscyl.api.entity.Parada;
 import com.buscyl.api.entity.Reserva;
@@ -81,6 +82,12 @@ public class ViajeServiceImpl implements ViajeService {
 
         @Autowired
         private EmailService emailService;
+
+        @Autowired
+        private AvisoService avisoService;
+
+        @Autowired
+        private UsuarioService usuarioService;
 
         @Override
         public ViajesResponse obtenerViajes(int pagina, Long idOrigen, Long idDestino, LocalDate fecha) {
@@ -934,6 +941,35 @@ public class ViajeServiceImpl implements ViajeService {
 
                 viaje.setEstado("finalizado");
                 viajeRepository.save(viaje);
+        }
+
+        @Override
+        public void comprobarViajerosNoAcudieron() {
+                List<Viaje> viajesFinalizadosNoValidados = viajeRepository.obtenerViajesFinalizadosNoValidados();
+                for (Viaje viaje : viajesFinalizadosNoValidados) {
+                        List<Reserva> reservasNoValidadas = reservaRepository
+                                        .obtenerReservasNoValidadasViaje(viaje.getId());
+                        for (Reserva reserva : reservasNoValidadas) {
+                                Usuario pasajero = reserva.getPasajero();
+                                String motivo = "Ausencia viaje";
+                                String origen = reserva.getParadaOrigen().getLocalidad().getNombre();
+                                String destino = reserva.getParadaDestino().getLocalidad().getNombre();
+                                String cuerpo = "Estimado " + pasajero.getNombre() + " " + pasajero.getApellidos()
+                                                + " hemos detectado una ausencia en su viaje " + origen + "-" + destino
+                                                + " en la fecha " + viaje.getFechaViaje() + ".\n"
+                                                + "Le recordamos que cuando se detecte que un pasajero ha incumplido las condiciones de BusCyL en tres ocasiones su cuenta será deshabilitada temporalmente.";
+                                Aviso aviso = avisoService.crearAviso(pasajero, motivo);
+                                pasajero.addAviso(aviso);
+                                emailService.enviarEmail(pasajero.getEmail(), motivo, cuerpo);
+
+                                int numAvisosUsuario = pasajero.getAvisos().size();
+                                if (numAvisosUsuario >= 3) {
+                                        usuarioService.desactivarUsuario(pasajero.getId());
+                                }
+                        }
+                        viaje.setValidado(true);
+                        viajeRepository.save(viaje);
+                }
         }
 
 }

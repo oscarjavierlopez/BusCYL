@@ -34,4 +34,6 @@ public interface ViajeService {
     void iniciarViaje(Long id);
 
     void finalizarViaje(Long id);
+
+    void comprobarViajerosNoAcudieron();
 }

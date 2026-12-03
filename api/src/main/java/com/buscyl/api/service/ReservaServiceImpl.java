@@ -181,7 +181,9 @@ public class ReservaServiceImpl implements ReservaService {
 
                 if (fechaHoraSalida.isAfter(ahora) && fechaHoraSalida.isBefore(limiteCancelacion)) {
                         String motivo = "Cancelación tardía";
-                        String cuerpo = "Ha realizado una cancelación con menos de 30 minutos de antelación a la salida de su viaje. Este comportamiento supone un uso indebido de BusCyL. Le recordamos que debe cancelar sus reservas con la antelación suficiente.";
+                        String cuerpo = "Ha realizado una cancelación con menos de 30 minutos de antelación a la salida de su viaje. Este comportamiento supone un uso indebido de BusCyL. Le recordamos que debe cancelar sus reservas con la antelación suficiente.\n"
+                                                + "Le recordamos que cuando se detecte que un pasajero ha incumplido las condiciones de BusCyL en tres ocasiones su cuenta será deshabilitada temporalmente.";
+                        
                         Aviso aviso = avisoService.crearAviso(usuario, motivo);
                         usuario.addAviso(aviso);
                         emailService.enviarEmail(usuario.getEmail(), motivo, cuerpo);
