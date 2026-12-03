@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.buscyl.api.dto.AsientoResponse;
+import com.buscyl.api.dto.ValidacionRequest;
 import com.buscyl.api.dto.ViajeCreateRequest;
 import com.buscyl.api.dto.ViajeResponse;
 import com.buscyl.api.dto.ViajeUpdateRequest;
@@ -89,6 +90,14 @@ public class ViajeController {
                 .body(viajeService.crearViaje(request));
     }
 
+    @PostMapping("{id}/validar")
+    public ResponseEntity<Void> validarReservaViaje(@PathVariable Long id,
+            @Valid @RequestBody ValidacionRequest request) {
+        viajeService.ValidarReservaViaje(id, request);
+        return ResponseEntity.noContent().build();
+
+    }
+
     @PatchMapping("{id}")
     public ResponseEntity<ViajeResponse> actualizarViaje(@PathVariable Long id,
             @Valid @RequestBody ViajeUpdateRequest request) {
@@ -108,13 +117,13 @@ public class ViajeController {
     }
 
     @PatchMapping("{id}/iniciar")
-    public ResponseEntity<Void> iniciarViaje(@PathVariable Long id){
+    public ResponseEntity<Void> iniciarViaje(@PathVariable Long id) {
         viajeService.iniciarViaje(id);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("{id}/finalizar")
-    public ResponseEntity<Void> finalizarViaje(@PathVariable Long id){
+    public ResponseEntity<Void> finalizarViaje(@PathVariable Long id) {
         viajeService.finalizarViaje(id);
         return ResponseEntity.noContent().build();
     }

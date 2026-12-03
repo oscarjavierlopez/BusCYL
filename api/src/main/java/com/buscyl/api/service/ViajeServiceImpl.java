@@ -22,6 +22,7 @@ import com.buscyl.api.Jwt.JwtPrincipal;
 import com.buscyl.api.dto.AsientoResponse;
 import com.buscyl.api.dto.ParadaRequest;
 import com.buscyl.api.dto.ParadaResponse;
+import com.buscyl.api.dto.ValidacionRequest;
 import com.buscyl.api.dto.ViajeCreateRequest;
 import com.buscyl.api.dto.ViajeResponse;
 import com.buscyl.api.dto.ViajeUpdateRequest;
@@ -33,11 +34,13 @@ import com.buscyl.api.entity.Localidad;
 import com.buscyl.api.entity.Parada;
 import com.buscyl.api.entity.Reserva;
 import com.buscyl.api.entity.Usuario;
+import com.buscyl.api.entity.Validacion;
 import com.buscyl.api.entity.Viaje;
 import com.buscyl.api.exception.NoPerteneceEmpresaException;
 import com.buscyl.api.exception.NoValidException;
 import com.buscyl.api.exception.NotFoundException;
 import com.buscyl.api.exception.PaginaNoValidaException;
+import com.buscyl.api.exception.ReservaConflictException;
 import com.buscyl.api.mapper.Mapper;
 import com.buscyl.api.repository.AsientoRepository;
 import com.buscyl.api.repository.AutobusRepository;
@@ -45,6 +48,7 @@ import com.buscyl.api.repository.LocalidadRepository;
 import com.buscyl.api.repository.ParadaRepository;
 import com.buscyl.api.repository.ReservaRepository;
 import com.buscyl.api.repository.UsuarioRepository;
+import com.buscyl.api.repository.ValidacionRepository;
 import com.buscyl.api.repository.ViajeRepository;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
@@ -79,6 +83,9 @@ public class ViajeServiceImpl implements ViajeService {
 
         @Autowired
         private ReservaRepository reservaRepository;
+
+        @Autowired
+        private ValidacionRepository validacionRepository;
 
         @Autowired
         private EmailService emailService;
@@ -970,6 +977,58 @@ public class ViajeServiceImpl implements ViajeService {
                         viaje.setValidado(true);
                         viajeRepository.save(viaje);
                 }
+        }
+
+        @Override
+        public void ValidarReservaViaje(Long id, ValidacionRequest request) {
+                JwtPrincipal principal = (JwtPrincipal) SecurityContextHolder
+                                .getContext()
+                                .getAuthentication()
+                                .getPrincipal();
+
+                Long idUsuario = principal.userId();
+                Usuario conductor = usuarioRepository.findById(idUsuario)
+                                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
+                Viaje viaje = conductor.getViajesConducidos().stream()
+                                .filter(v -> Objects.equals(v.getId(), id))
+                                .findFirst()
+                                .orElseThrow(() -> new NotFoundException(
+                                                "El conductor no tiene ese viaje asociado"));
+
+                if (!viaje.getActivo()) {
+                        throw new NoValidException("No se pueden validar las reservas de un viaje deshabilitado");
+
+                }
+
+                if (!viaje.getEstado().equals("en curso")) {
+                        throw new NoValidException(
+                                        "No se pueden validar las reserva de un viaje que no ha sido iniciado");
+                }
+
+                Reserva reserva = viaje.getReservas()
+                                .stream()
+                                .filter(r -> Objects.equals(r.getToken(), request.token()))
+                                .findFirst()
+                                .orElseThrow(() -> new NotFoundException("La reserva no pertenece al viaje"));
+                if (reserva.getEstado().equals("cancelada")) {
+                        throw new NoValidException("No se puede validar una reserva cancelada");
+                }
+
+                if (viaje.getValidaciones().stream()
+                                .anyMatch(validacion -> Objects.equals(
+                                                validacion.getReserva().getId(),
+                                                reserva.getId()))) {
+                        throw new ReservaConflictException("Reserva ya validada");
+                }
+
+                Validacion validacion = Validacion.builder()
+                                .reserva(reserva)
+                                .conductor(conductor)
+                                .pasajero(reserva.getPasajero())
+                                .viaje(viaje)
+                                .fechaValidacion(LocalDate.now())
+                                .build();
+                validacionRepository.save(validacion);
         }
 
 }

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.buscyl.api.dto.AsientoResponse;
+import com.buscyl.api.dto.ValidacionRequest;
 import com.buscyl.api.dto.ViajeCreateRequest;
 import com.buscyl.api.dto.ViajeResponse;
 import com.buscyl.api.dto.ViajeUpdateRequest;
@@ -36,4 +37,6 @@ public interface ViajeService {
     void finalizarViaje(Long id);
 
     void comprobarViajerosNoAcudieron();
+
+    void ValidarReservaViaje(Long id, ValidacionRequest request);
 }

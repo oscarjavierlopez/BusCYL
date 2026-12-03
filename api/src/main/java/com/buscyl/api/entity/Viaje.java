@@ -77,6 +77,9 @@ public class Viaje {
     @OneToMany(mappedBy = "viaje")
     private List<Reserva> reservas;
 
+    @OneToMany(mappedBy = "viaje")
+    private List<Validacion> validaciones;
+
     public void setParada(int indice, Parada parada){
         this.paradas.set(indice, parada);
     }
