@@ -95,7 +95,7 @@ public interface ViajeRepository extends JpaRepository<Viaje, Long> {
 
         @Query(value = "SELECT *\r\n" + //
                         "FROM buscyl.viajes\r\n" + //
-                        "WHERE estado = 'finalizado' AND validado = false\r\n" + //
+                        "WHERE estado = 'finalizado' AND validado = false AND activo = true\r\n" + //
                         "ORDER BY id ASC", nativeQuery = true)
         List<Viaje> obtenerViajesFinalizadosNoValidados();
 }
