@@ -75,6 +75,9 @@ export const routes: Routes = [
             {
                 path: 'misViajes/conductor/viaje/:id', loadComponent: () => import('./pages/private/conductor/viaje/viaje').then(m => m.Viaje),
             },
+            {
+                path: 'validacion/viaje/:id', loadComponent: () => import('./pages/private/conductor/validacion/validacion').then(m => m.Validacion),
+            },
         ],
     },
 ];

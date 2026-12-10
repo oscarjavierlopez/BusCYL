@@ -1,5 +1,5 @@
 <article class="viaje-card" [class.viaje-card--desplegado]="permitirDesplegar() && desplegado()"
-  [class.viaje-card--no-disponible]="viajeNoDisponible">
+  [class.viaje-card--no-disponible]="viajeNoDisponible && (usuario.rol !== 'conductor' || viaje.activo === false)">
   <div class="viaje-card__resumen" [class.viaje-card__resumen--estatico]="!permitirDesplegar()"
     [class.viaje-card__resumen--con-estado]="usuario.rol == 'conductor'"
     [attr.role]="permitirDesplegar() ? 'button' : null" [attr.tabindex]="permitirDesplegar() ? 0 : null"
@@ -99,6 +99,9 @@
   <div class="viaje-card__acciones" aria-label="Acciones del viaje">
     <button type="button" class="viaje-card__accion viaje-card__accion--finalizar"
       (click)="finalizarViaje(viaje.id!)">Finalizar viaje</button>
+    <a [routerLink]="['/private/validacion/viaje', viaje.id]" class="viaje-card__accion viaje-card__accion--validar">
+      Validar billete
+    </a>
   </div>
   }
 
