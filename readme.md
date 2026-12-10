@@ -148,7 +148,7 @@ BusCyL/
 
 1. Descarga el repositorio y abre una terminal en la carpeta del proyecto.
 2. Configura las variables de entorno necesarias, siguiendo las
-   indicaciones del archivo de ejemplo.
+   indicaciones del [archivo de ejemplo](.env.example).
 3. Ejecuta:
 
    ```bash
