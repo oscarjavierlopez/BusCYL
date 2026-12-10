@@ -99,6 +99,9 @@
   <div class="viaje-card__acciones" aria-label="Acciones del viaje">
     <button type="button" class="viaje-card__accion viaje-card__accion--finalizar"
       (click)="finalizarViaje(viaje.id!)">Finalizar viaje</button>
+    <a [routerLink]="['/private/validacion/viaje', viaje.id]" class="viaje-card__accion viaje-card__accion--validar">
+      Validar billete
+    </a>
   </div>
   }
 

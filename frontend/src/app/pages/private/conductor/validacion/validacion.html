@@ -1,0 +1,46 @@
+@switch (paso()) {
+    @case ("escaneo") {
+    <section class="validacion-qr" aria-labelledby="validacion-qr-title">
+        <header class="validacion-qr__encabezado">
+            <h1 id="validacion-qr-title">Validar billete</h1>
+            <p>Coloque el código QR del billete dentro del recuadro.</p>
+        </header>
+
+        <div class="validacion-qr__camara">
+            <video #camaraQr autoplay muted playsinline aria-label="Cámara para escanear el código QR"></video>
+            <span class="validacion-qr__marco" aria-hidden="true"></span>
+        </div>
+
+        @if (mensaje()) {
+        <p class="validacion-qr__error" role="alert">{{ mensaje() }}</p>
+        }
+    </section>
+    }
+    @case ("validacion") {
+    <app-cargador-viajes [cargando]="true" />
+    }
+    @case ("exito") {
+    <section class="validacion-resultado validacion-resultado--exito" aria-live="polite">
+        <div class="validacion-resultado__contenido">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            <p>{{ mensaje() }}</p>
+        </div>
+        <div class="validacion-resultado__acciones">
+            <button type="button" (click)="reiniciar()">Siguiente billete</button>
+        </div>
+    </section>
+    }
+    @case ("error") {
+    <section class="validacion-resultado validacion-resultado--error" aria-live="assertive">
+        <div class="validacion-resultado__contenido">
+            <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+            <h1>Hubo un problema</h1>
+            <p>{{ mensaje() }}</p>
+        </div>
+        <div class="validacion-resultado__acciones">
+            <button type="button" (click)="reiniciar()">Siguiente billete</button>
+        </div>
+    </section>
+    }
+
+}

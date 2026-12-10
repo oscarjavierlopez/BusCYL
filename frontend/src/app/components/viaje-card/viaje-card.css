@@ -242,7 +242,8 @@
 }
 
 .viaje-card__accion--iniciar,
-.viaje-card__accion--finalizar {
+.viaje-card__accion--finalizar,
+.viaje-card__accion--validar {
   width: auto;
   height: auto;
   min-height: 2.4rem;
@@ -269,6 +270,16 @@
 .viaje-card__accion--finalizar:hover {
   background: #941126;
   border-color: #941126;
+}
+
+.viaje-card__accion--validar {
+  color: #1a4f8a;
+}
+
+.viaje-card__accion--validar:hover {
+  color: #ffffff;
+  background: #1a4f8a;
+  border-color: #1a4f8a;
 }
 
 .viaje-card__accion:focus-visible {

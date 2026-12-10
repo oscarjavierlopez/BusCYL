@@ -5,6 +5,7 @@ import { environment } from '../../environments/environment';
 import { Asiento } from '../models/asiento';
 import { Viaje } from '../models/viaje';
 import { ViajesPaginados } from '../models/viajes-paginados';
+import { Validacion } from '../models/validacion';
 
 @Injectable({
   providedIn: 'root',
@@ -88,5 +89,9 @@ export class ViajesService {
 
   finalizarViaje(id: number): Observable<void> {
     return this.httpClient.patch<void>(`${this.baseUrl}/${id}/finalizar`, null);
+  }
+
+  validarReservaViaje(id: number, validacion: Validacion): Observable<void> {
+    return this.httpClient.post<void>(`${this.baseUrl}/${id}/validar`, validacion);
   }
 }
