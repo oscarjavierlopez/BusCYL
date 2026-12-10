@@ -1,8 +1,11 @@
 @if (cargando()) {
-  <div class="cargador-viajes" role="status" aria-live="polite">
-    <div class="cargador-viajes__circulo" aria-hidden="true">
-      <img src="assets/autobusCarga.svg" alt="cargando" />
+  <div class="cargador-viajes" [class.cargador-viajes--estatico]="estatico()"
+    [attr.role]="estatico() ? null : 'status'" [attr.aria-live]="estatico() ? null : 'polite'">
+    <div class="cargador-viajes__circulo" [attr.aria-hidden]="estatico() ? null : 'true'">
+      <img src="assets/autobusCarga.svg" [attr.alt]="estatico() ? 'Autobús de BusCyL' : ''" />
     </div>
-    <span class="cargador-viajes__texto">Cargando viajes</span>
+    @if (!estatico()) {
+      <span class="cargador-viajes__texto">Cargando viajes</span>
+    }
   </div>
 }

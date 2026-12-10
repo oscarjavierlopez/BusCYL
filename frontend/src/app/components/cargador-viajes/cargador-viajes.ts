@@ -8,4 +8,5 @@ import { Component, input } from '@angular/core';
 })
 export class CargadorViajes {
   cargando = input.required<boolean>();
+  estatico = input(false);
 }
