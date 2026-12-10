@@ -6,9 +6,10 @@
   box-sizing: border-box;
   display: grid;
   min-block-size: 100dvh;
-  place-content: center;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  padding: clamp(1.5rem, 5vw, 4rem);
+  align-content: start;
+  justify-content: center;
+  gap: 0;
+  padding: 0.25rem clamp(1.5rem, 5vw, 4rem) 1rem;
   text-align: center;
 }
 

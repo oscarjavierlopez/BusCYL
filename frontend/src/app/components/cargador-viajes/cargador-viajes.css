@@ -63,7 +63,7 @@
 
 .cargador-viajes--estatico .cargador-viajes__circulo {
   width: min(84vw, 58rem);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: auto;
   background: transparent;
   border-radius: 0;
 }
@@ -73,8 +73,9 @@
 }
 
 .cargador-viajes--estatico .cargador-viajes__circulo img {
-  width: 100%;
-  max-height: min(48vh, 32rem);
+  width: auto;
+  max-width: 100%;
+  max-height: min(38vh, 24rem);
   filter: none;
 }
 
