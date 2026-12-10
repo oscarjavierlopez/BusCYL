@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+
+.error-page {
+  box-sizing: border-box;
+  display: grid;
+  min-block-size: 100dvh;
+  align-content: start;
+  justify-content: center;
+  gap: 0;
+  padding: 0.25rem clamp(1.5rem, 5vw, 4rem) 1rem;
+  text-align: center;
+}
+
+.error-page__contenido {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+}
+
+.error-page h1,
+.error-page p {
+  margin: 0;
+}
+
+.error-page h1 {
+  color: #bd1934;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.error-page p {
+  color: #303030;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+}
+
+.error-page__enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: 0.65rem 1.25rem;
+  margin-top: 0.75rem;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  background: #bd1934;
+  border: 0.1rem solid #bd1934;
+  border-radius: 0.25rem;
+}
+
+.error-page__enlace:hover {
+  background: #97142a;
+  border-color: #97142a;
+}
+
+.error-page__enlace:focus-visible {
+  outline: 0.2rem solid #1d70b8;
+  outline-offset: 0.2rem;
+}

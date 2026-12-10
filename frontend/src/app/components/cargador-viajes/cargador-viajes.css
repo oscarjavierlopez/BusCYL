@@ -52,6 +52,33 @@
   border: 0;
 }
 
+.cargador-viajes--estatico {
+  position: static;
+  z-index: auto;
+  inset: auto;
+  display: block;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.cargador-viajes--estatico .cargador-viajes__circulo {
+  width: min(84vw, 58rem);
+  aspect-ratio: auto;
+  background: transparent;
+  border-radius: 0;
+}
+
+.cargador-viajes--estatico .cargador-viajes__circulo::before {
+  display: none;
+}
+
+.cargador-viajes--estatico .cargador-viajes__circulo img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(38vh, 24rem);
+  filter: none;
+}
+
 @keyframes giro-cargador-viajes {
   to {
     transform: rotate(360deg);
