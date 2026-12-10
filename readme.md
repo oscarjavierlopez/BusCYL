@@ -6,6 +6,17 @@ BusCyL es un proyecto desarrollado en el contexto de la iniciativa de movilidad 
 
 El proyecto aborda el recorrido completo de una reserva: desde la búsqueda de un trayecto y la elección de asiento hasta la presentación de un billete con código QR y su validación por el conductor.
 
+La aplicación busca resolver varios problemas habituales para los viajeros:
+
+- La necesidad de consultar las plataformas digitales de las distintas compañías para encontrar un viaje.
+- Las largas colas para acceder al autobús.
+- La espera con mucha antelación a la salida, incluso en condiciones meteorológicas adversas.
+- El riesgo de no poder viajar porque el autobús haya completado su aforo.
+- La incertidumbre de los conductores sobre qué paradas deben realizar y cuáles podrían omitir porque ningún pasajero sube o baja.
+
+
+Al reunir los viajes en una misma plataforma y permitir reservar una plaza con antelación, BusCyL facilita la búsqueda y reduce la necesidad de esperar para asegurarse un asiento.
+
 ## Funcionalidades
 
 La aplicación ofrece una experiencia adaptada a cuatro perfiles:
