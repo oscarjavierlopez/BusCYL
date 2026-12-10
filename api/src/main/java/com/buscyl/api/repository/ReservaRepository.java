@@ -17,7 +17,7 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
                         "JOIN buscyl.viajes v ON v.id = r.id_viaje\r\n" + //
                         "WHERE id_pasajero = :idPasajero\r\n" + //
                         "AND fecha_viaje = :fechaViaje\r\n" + //
-                        "AND estado = 'confirmada'\r\n" + //
+                        "AND r.estado = 'confirmada'\r\n" + //
                         "AND v.activo = 'true'\r\n" + //
                         "AND (SELECT hora_salida FROM buscyl.paradas WHERE id = r.id_parada_origen) < :horaLlegadaParadaDestino\r\n"
                         + //
@@ -32,7 +32,7 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
                         "FROM buscyl.reservas r\r\n" + //
                         "JOIN buscyl.viajes v ON v.id = r.id_viaje\r\n" + //
                         "WHERE id_pasajero = :idPasajero\r\n" + //
-                        "AND estado = 'confirmada'\r\n" + //
+                        "AND r.estado = 'confirmada'\r\n" + //
                         "AND v.fecha_viaje >= NOW()\r\n" + //
                         "AND v.activo = 'true'\r\n" + //
                         "ORDER BY v.fecha_viaje, v.hora_salida", nativeQuery = true)
