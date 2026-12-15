@@ -963,6 +963,7 @@ public class ViajeServiceImpl implements ViajeService {
         }
 
         @Override
+        @Transactional
         public void comprobarViajerosNoAcudieron() {
                 List<Viaje> viajesFinalizadosNoValidados = viajeRepository.obtenerViajesFinalizadosNoValidados();
                 for (Viaje viaje : viajesFinalizadosNoValidados) {
@@ -977,11 +978,14 @@ public class ViajeServiceImpl implements ViajeService {
                                                 + " hemos detectado una ausencia en su viaje " + origen + "-" + destino
                                                 + " en la fecha " + viaje.getFechaViaje() + ".\n"
                                                 + "Le recordamos que cuando se detecte que un pasajero ha incumplido las condiciones de BusCyL en tres ocasiones su cuenta será deshabilitada temporalmente.";
+                                int numAvisosUsuario = pasajero.getAvisos().size();
+
                                 Aviso aviso = avisoService.crearAviso(pasajero, motivo);
                                 pasajero.addAviso(aviso);
+                                numAvisosUsuario++;
+
                                 emailService.enviarEmail(pasajero.getEmail(), motivo, cuerpo);
 
-                                int numAvisosUsuario = pasajero.getAvisos().size();
                                 if (numAvisosUsuario >= 3) {
                                         usuarioService.desactivarUsuario(pasajero.getId());
                                 }
