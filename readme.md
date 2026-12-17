@@ -85,6 +85,10 @@ La disponibilidad de un asiento se comprueba para el tramo seleccionado. Tambié
 
 ![Pantalla de gestión de viajes del coordinador de empresa](docs/capturas/coordinador-viajes.png)
 
+### Vídeo de demostración
+
+En el [vídeo de demostración](docs/capturas/buscyl-demo.mp4) puedes ver cómo funciona la aplicación.
+
 ## Tecnologías
 
 | Área | Tecnologías |
