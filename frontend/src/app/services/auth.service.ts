@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { RegistroRequest } from '../models/registro-request';
 import { AuthResponse } from '../models/auth-response';
 import { LoginRequest } from '../models/login-request';
