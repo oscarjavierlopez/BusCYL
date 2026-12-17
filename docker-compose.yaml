@@ -10,6 +10,47 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./BBDD:/docker-entrypoint-initdb.d 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  API:
+    image: buscyl-api
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "3000"
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      APP_DB: ${APP_DB}
+      APP_DB_USER: ${APP_DB_USER}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      EXPIRATION: ${EXPIRATION}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      MAIL_FROM: ${MAIL_FROM}
+      FRONTEND_RESET_PASSWORD_URL: ${FRONTEND_RESET_PASSWORD_URL}
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    image: buscyl-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - API
 
   pgadmin:
     image: dpage/pgadmin4:latest
