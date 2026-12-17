@@ -157,16 +157,20 @@ BusCyL/
 
 ### Iniciar la aplicación
 
+> **Aviso:** La aplicación no está alojada en ningún servidor. Se ha desarrollado para una entidad pública que, por el momento, no ha decidido utilizarla; por ello, es necesario ejecutarla en local siguiendo los pasos indicados a continuación.
+
 1. Descarga el repositorio y abre una terminal en la carpeta del proyecto.
-2. Configura las variables de entorno necesarias, siguiendo las
+2. Crea una cuenta de Gmail para utilizar el servicio de correo de BusCyL.
+3. Configura las variables de entorno necesarias, siguiendo las
    indicaciones del [archivo de ejemplo](.env.example).
-3. Ejecuta:
+  La variable `FRONTEND_RESET_PASSWORD_URL` debe ser la dirección en la que se abre la aplicación con la ruta reset-password ejemplo `http://localhost:80/reset-password`.
+4. Ejecuta:
 
    ```bash
    docker compose up --build -d
    ```
 
-4. Abre la aplicación en `http://localhost:<puerto>`.
+5. Abre la aplicación en `http://localhost:80`.
 
 ### Detener la aplicación
 
@@ -177,6 +181,7 @@ docker compose down
 ## Documentación
 
 - [Casos de uso y reglas funcionales](docs/Casos%20de%20uso%20BusCyL.pdf).
+- [Manual de usuario](docs/Manual%20de%20usuario%20BusCyL.pdf).
 - [Diagrama relacional de la base de datos](docs/diagrama_relacional_BusCyL.png.png).
 
 ## Información de contacto
