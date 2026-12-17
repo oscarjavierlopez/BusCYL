@@ -1,0 +1,12 @@
+node_modules
+dist
+.angular
+.git
+.vscode
+.env
+.env.*
+.npmrc
+**/.env
+**/.env.*
+**/.npmrc
+npm-debug.log*
