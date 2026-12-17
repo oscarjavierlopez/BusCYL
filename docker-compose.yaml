@@ -42,6 +42,16 @@ services:
       postgres:
         condition: service_healthy
 
+  frontend:
+    image: buscyl-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - API
+
   pgadmin:
     image: dpage/pgadmin4:latest
     environment:
